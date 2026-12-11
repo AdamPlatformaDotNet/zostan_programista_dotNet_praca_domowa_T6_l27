@@ -1,19 +1,33 @@
 using System.ComponentModel;
-using WpfApp2.Models.Domains;
 
 namespace WpfApp2.Models;
 
-public class StudentWrapper :  IDataErrorInfo
+public class StudentWrapper : IDataErrorInfo
 {
-    public string Technology { get; set; }
-    public string Physics { get; set; }
-    public string PolishLang { get; set; }
-    public string ForeignLang { get; set; }
-    public string Math { get; set; }
-    public string Error { get; set; }
-    private bool _isFristNameValid;
+    public StudentWrapper()
+    {
+        Group = new GroupWrapper();
+    }
+
+    public int Id { get; set; }
+    public string FirstName { get; set; } = string.Empty;
+    public string LastName { get; set; } = string.Empty;
+    public string? Comments { get; set; }
+    public bool Activities { get; set; }
+    public GroupWrapper Group { get; set; }
+
+    public string Math { get; set; } = string.Empty;
+    public string Technology { get; set; } = string.Empty;
+    public string Physics { get; set; } = string.Empty;
+    public string PolishLang { get; set; } = string.Empty;
+    public string ForeignLang { get; set; } = string.Empty;
+
+    public string Error { get; set; } = string.Empty;
+    private bool _isFirstNameValid;
     private bool _isLastNameValid;
-    public bool IsValid => _isFristNameValid && _isLastNameValid && GroupWrapper.IsValid;
+
+    public bool IsValid => _isFirstNameValid && _isLastNameValid && Group.IsValid;
+
     public string this[string columnName]
     {
         get
@@ -24,12 +38,12 @@ public class StudentWrapper :  IDataErrorInfo
                     if (string.IsNullOrWhiteSpace(FirstName))
                     {
                         Error = "First name is required";
-                        _isFristNameValid = false;
+                        _isFirstNameValid = false;
                     }
                     else
                     {
                         Error = string.Empty;
-                        _isFristNameValid = true;
+                        _isFirstNameValid = true;
                     }
                     break;
                 case nameof(LastName):
@@ -45,11 +59,10 @@ public class StudentWrapper :  IDataErrorInfo
                     }
                     break;
                 default:
+                    Error = string.Empty;
                     break;
             }
-
             return Error;
         }
     }
-
 }

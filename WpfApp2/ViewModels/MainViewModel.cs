@@ -7,6 +7,7 @@ using WpfApp2.Commands;
 using WpfApp2.Data;
 using WpfApp2.Models;
 using WpfApp2.Models.Domains;
+using WpfApp2.Properties;
 
 namespace WpfApp2.ViewModels;
 
@@ -23,6 +24,17 @@ public class MainViewModel : BaseViewModel
         set
         {
             _selectedStudent = value;
+            OnPropertyChanged();
+        }
+    }
+    
+    private WindowState _windowState;
+    public WindowState WindowState
+    {
+        get => _windowState;
+        set
+        {
+            _windowState = value;
             OnPropertyChanged();
         }
     }
@@ -73,22 +85,37 @@ public class MainViewModel : BaseViewModel
     public ICommand EditStudentCommand { get; set; }
     public ICommand DeleteStudentCommand { get; set; }
     public ICommand RefreshStudentCommand { get; set; }
+    public ICommand SettingsCommand { get; set; }
+    public ICommand WindowClosingCommand { get; set; }
 
     public MainViewModel()
     {
-       
         AddStudentCommand = new RelayCommand(AddEditStudent);
         EditStudentCommand = new RelayCommand(AddEditStudent, CanEditDeleteStudent);
         DeleteStudentCommand = new AsyncRelayCommand(DeleteStudent, CanEditDeleteStudent);
         RefreshStudentCommand = new RelayCommand(RefreshStudents);
+        SettingsCommand = new RelayCommand(SettingsWindows);
+        WindowClosingCommand = new RelayCommand(WindowClosing);
 
         RefreshDiary();
         InitGroup();
-
-        SelectedGroupId = 1;
+        
+        WindowState =  Settings.Default.IsMaximize ? WindowState.Maximized : WindowState.Normal;
     }
 
     private void RefreshStudents(object obj)
+    {
+        RefreshDiary();
+    }
+
+    private void SettingsWindows(object obj)
+    {
+        var openSettingsWindow = new SettingsView();
+        openSettingsWindow.Closed += Settings_Closed;
+        openSettingsWindow.ShowDialog();
+    }
+    
+    private void Settings_Closed(object sender, EventArgs e)
     {
         RefreshDiary();
     }
@@ -140,5 +167,11 @@ public class MainViewModel : BaseViewModel
         Groups = new ObservableCollection<Group>(groups);
         
         SelectedGroupId = 0;
+    }
+
+    private void WindowClosing(object sender)
+    {
+        Settings.Default.IsMaximize = WindowState == WindowState.Maximized;
+        Settings.Default.Save();
     }
 }

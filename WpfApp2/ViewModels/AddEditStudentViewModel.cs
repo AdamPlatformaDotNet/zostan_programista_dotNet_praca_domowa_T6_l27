@@ -83,7 +83,6 @@ public class AddEditStudentViewModel : BaseViewModel
            StudentWrapper = new StudentWrapper();
         }
         InitGroup();
-        
     }
     
     private void Confirm(object obj)
@@ -124,8 +123,6 @@ public class AddEditStudentViewModel : BaseViewModel
     {
         var groups = _repo.GetGroups();
         Groups = new ObservableCollection<Group>(groups);
-        
-        // SelectedGroupId = Student.Group.Id;
-        SelectedGroupId = StudentWrapper.GroupId;
+        SelectedGroupId = StudentWrapper.Group.Id;
     }
 }

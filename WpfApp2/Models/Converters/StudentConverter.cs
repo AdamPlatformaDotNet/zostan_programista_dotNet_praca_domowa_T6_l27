@@ -14,9 +14,8 @@ public static class StudentConverter
             Id = model.Id,
             FirstName = model.FirstName,
             LastName = model.LastName,
-            Comments = model.Comments,
+            Comments = model.Comments ?? string.Empty,
             Activities =  model.Activities,
-            GroupId = model.GroupId,
             Group = new GroupWrapper
             {
                 Id = model.Group.Id,
@@ -38,8 +37,8 @@ public static class StudentConverter
             Id = model.Id,
             FirstName = model.FirstName,
             LastName = model.LastName,
-            GroupId = model.GroupId,
-            Comments = model.Comments,
+            GroupId = model.Group.Id,
+            Comments = model.Comments ?? string.Empty,
             Activities = model.Activities,
         };
     }
